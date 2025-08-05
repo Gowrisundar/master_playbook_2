@@ -1,0 +1,17 @@
+---
+- name: create directory and file
+  hosts: webservers
+  become: true
+  tasks:
+     - name: create directory
+       ansible.builtin.file:
+        path: "{{DIRECTORY}}"
+        state: directory
+     - name: create file
+       ansible.builtin.file:
+        path: "{{DIRECTORY}}/{{FILE}}"
+        state: touch
+     - name: copy content
+       ansible.builtin.copy:
+        content: "{{CONTENT}}"
+        dest: "{{DIRECTORY}}/{{FILE}}"
